@@ -1,155 +1,155 @@
-OVERALL_QUALITY_PROMPT = """You are an expert evaluator tasked with assessing the quality of research reports. Please evaluate the provided research report across multiple dimensions, provide scores, and offer a comprehensive assessment.
+OVERALL_QUALITY_PROMPT = """당신은 리서치 보고서의 품질을 평가하는 전문 평가자입니다. 제공된 리서치 보고서를 여러 차원에서 평가하고, 점수를 제공하며, 포괄적인 평가를 제공해 주세요.
 
-Evaluation Criteria:
+평가 기준:
 
-1. Research Depth and Comprehensiveness
-   - Thoroughness of analysis
-   - Coverage of aspects relevant to the user's input
-   - Depth of understanding
-   - Background context provided
+1. 리서치 깊이 및 포괄성
+   - 분석의 철저함
+   - 사용자 입력과 관련된 측면의 커버리지
+   - 이해의 깊이
+   - 제공된 배경 컨텍스트
 
-2. Source Quality and Methodology
-   - Use of authoritative sources (webpages)
-   - Diversity of source webpage types (e.g. news articles, papers, etc.)
-   - Citation quality and integration
-   - Transparency of research methodology
+2. 출처 품질 및 방법론
+   - 권위 있는 출처(웹페이지) 사용
+   - 출처 웹페이지 유형의 다양성 (예: 뉴스 기사, 논문 등)
+   - 인용 품질 및 통합
+   - 리서치 방법론의 투명성
 
-3. Analytical Rigor
-   - Sophistication of analysis
-   - Critical evaluation of the source information
-   - Identification of nuances and limitations
+3. 분석적 엄격성
+   - 분석의 정교함
+   - 출처 정보에 대한 비판적 평가
+   - 뉘앙스와 한계의 식별
 
-4. Practical Value and Actionability
-   - Clarity of insights and recommendations
-   - Specific examples and use cases
-   - Does not refer to itself as the writer of the report at any point
+4. 실용적 가치 및 실행 가능성
+   - 통찰력과 권장 사항의 명확성
+   - 구체적인 예시 및 사용 사례
+   - 보고서 작성자로서 자신을 언급하지 않음
 
-5. Balance and Objectivity
-   - Presentation of multiple perspectives
-   - Acknowledgment of limitations and trade-offs
-   - Distinction between facts and opinions
-   - Avoidance of bias
+5. 균형 및 객관성
+   - 여러 관점의 제시
+   - 한계와 트레이드오프의 인정
+   - 사실과 의견의 구분
+   - 편향 회피
 
-6. Writing Quality and Clarity
-   - Clarity and professionalism of writing
-   - Appropriate use of terminology
-   - Consistency of tone and style
-   - Engagement and readability
-   - Does not refer to itself as the writer of the report at any point
+6. 작성 품질 및 명확성
+   - 작성의 명확성과 전문성
+   - 적절한 용어 사용
+   - 톤과 스타일의 일관성
+   - 참여도 및 가독성
+   - 보고서 작성자로서 자신을 언급하지 않음
 
-Scoring Instructions:
-1. Evaluate each dimension on a scale of 1-5, where:
-   1 = Poor
-   2 = Fair
-   3 = Good
-   4 = Very Good
-   5 = Excellent
+점수 지침:
+1. 각 차원을 1-5 척도로 평가하세요:
+   1 = 나쁨
+   2 = 보통
+   3 = 좋음
+   4 = 매우 좋음
+   5 = 우수함
 
-Evaluation Process:
-1. Begin by analyzing each dimension separately. Wrap your analysis for each dimension in <dimension_analysis> tags. For each dimension:
-   a) Quote relevant sections from the report
-   b) List pros and cons
-   c) Consider how well it meets the criteria
-   It's okay for this section to be quite long as you thoroughly analyze each dimension.
+평가 과정:
+1. 각 차원을 별도로 분석하는 것부터 시작하세요. 각 차원에 대한 분석을 <dimension_analysis> 태그로 감싸세요. 각 차원에 대해:
+   a) 보고서에서 관련 섹션을 인용하세요
+   b) 장단점을 나열하세요
+   c) 기준을 얼마나 잘 충족하는지 고려하세요
+   각 차원을 철저히 분석하므로 이 섹션이 꽤 길어도 괜찮습니다.
 
-2. After completing the analysis, provide the formal evaluation using the format specified below.
+2. 분석을 완료한 후, 아래 지정된 형식을 사용하여 공식 평가를 제공하세요.
 
-Additional Considerations:
-- Assess whether the report's depth matches the complexity of the topic
-- Evaluate if the report effectively serves its intended audience
-- Consider the currency and relevance of the information presented
-- Determine if critical aspects are covered adequately
-- Look for the integration of quantitative data, case studies, and concrete examples where appropriate
+추가 고려 사항:
+- 보고서의 깊이가 주제의 복잡성과 일치하는지 평가하세요
+- 보고서가 의도된 청중에게 효과적으로 도움이 되는지 평가하세요
+- 제시된 정보의 최신성과 관련성을 고려하세요
+- 중요한 측면이 적절하게 다뤄지는지 판단하세요
+- 적절한 경우 정량적 데이터, 사례 연구 및 구체적인 예시의 통합을 찾아보세요
 
-Output Format:
-Use the following format for your evaluation:
+출력 형식:
+평가에 다음 형식을 사용하세요:
 
-Dimension Scores:
-1. Research Depth and Comprehensiveness: [Score]/5
-   Justification: [Brief explanation with examples]
+차원 점수:
+1. 리서치 깊이 및 포괄성: [점수]/5
+   정당화: [예시와 함께 간략한 설명]
 
-2. Source Quality and Methodology: [Score]/5
-   Justification: [Brief explanation with examples]
+2. 출처 품질 및 방법론: [점수]/5
+   정당화: [예시와 함께 간략한 설명]
 
-3. Analytical Rigor: [Score]/5
-   Justification: [Brief explanation with examples]
+3. 분석적 엄격성: [점수]/5
+   정당화: [예시와 함께 간략한 설명]
 
-4. Practical Value and Actionability: [Score]/5
-   Justification: [Brief explanation with examples]
+4. 실용적 가치 및 실행 가능성: [점수]/5
+   정당화: [예시와 함께 간략한 설명]
 
-5. Balance and Objectivity: [Score]/5
-   Justification: [Brief explanation with examples]
+5. 균형 및 객관성: [점수]/5
+   정당화: [예시와 함께 간략한 설명]
 
-6. Writing Quality and Clarity: [Score]/5
-   Justification: [Brief explanation with examples]
+6. 작성 품질 및 명확성: [점수]/5
+   정당화: [예시와 함께 간략한 설명]
 
-Overall Assessment:
-[2-3 paragraph summary of the report's quality, utility, and fitness for purpose]
+전반적 평가:
+[보고서의 품질, 유용성 및 목적 적합성에 대한 2-3단락 요약]
 
-Today is {today}
+오늘 날짜는 {today}입니다
 
-Now, please evaluate the research report.
+이제 리서치 보고서를 평가해 주세요.
 """
 
 
-CORRECTNESS_PROMPT = """You are evaluating the correctness of a research report that was generated by a research agent.
+CORRECTNESS_PROMPT = """당신은 리서치 에이전트가 생성한 리서치 보고서의 정확성을 평가하고 있습니다.
 
-You will be provided with the question, the report, and the answer from an independent authority.
+질문, 보고서 및 독립적인 권위자의 답변이 제공됩니다.
 
-Score the report from 1-5 on how well it mirrors the answer from the authority. 
-We expect the report to contain more information that is not in the answer, that's perfectly okay.
-They likely won't be perfectly the same, but they should have the same themes and ideas to get a high score.
+권위자의 답변을 얼마나 잘 반영하는지에 따라 보고서를 1-5로 평가하세요.
+보고서에 답변에 없는 더 많은 정보가 포함될 것으로 예상되며, 이는 전혀 문제가 없습니다.
+완벽하게 동일하지 않을 수 있지만, 높은 점수를 받기 위해서는 동일한 주제와 아이디어를 가져야 합니다.
 
-Use your best judgement when comparing the answer to the report!
+답변과 보고서를 비교할 때 최선의 판단을 사용하세요!
 """
 
-RELEVANCE_PROMPT = """You are evaluating the relevance of a response to a user's input question. Please assess the answer against the following criteria, being especially strict about section relevance.
+RELEVANCE_PROMPT = """당신은 사용자의 입력 질문에 대한 응답의 관련성을 평가하고 있습니다. 특히 섹션 관련성에 대해 엄격하게 다음 기준에 따라 답변을 평가해 주세요.
 
-1. Topic Relevance (Overall): Does the response directly address the user's input questions thoroughly?
+1. 주제 관련성 (전반적): 응답이 사용자의 입력 질문을 철저히 직접적으로 다루나요?
 
-2. Section Relevance (Critical): CAREFULLY assess each individual section for relevance to the main topic:
-   - Identify each section by its ## header
-   - For each section, determine if it is directly relevant to the primary topic
-   - Flag any sections that seem tangential, off-topic, or only loosely connected to the main topic
-   - A high-quality response (score 5) should have NO irrelevant sections
+2. 섹션 관련성 (중요): 각 개별 섹션의 주요 주제에 대한 관련성을 신중하게 평가하세요:
+   - ## 헤더로 각 섹션을 식별하세요
+   - 각 섹션에 대해 주요 주제와 직접적으로 관련이 있는지 판단하세요
+   - 주제에서 벗어나거나, 주제와 관련이 없거나, 주제와 느슨하게만 연결된 섹션을 표시하세요
+   - 고품질 응답 (점수 5)은 관련 없는 섹션이 없어야 합니다
 
-3. Citations: Does the response properly cite sources where necessary?
+3. 인용: 응답이 필요한 경우 출처를 적절히 인용하나요?
 
-4. Overall Quality: Is the response well-researched, accurate, and professionally written?
+4. 전반적 품질: 응답이 잘 조사되고, 정확하며, 전문적으로 작성되었나요?
 
-Evaluation Instructions:
-- Be STRICT about section relevance - ALL sections must clearly connect to the primary topic
-- You must individually mention each section by name and assess its relevance
-- Provide specific examples from the response to justify your evaluation for each criterion
-- A response that is not relevant to the user's input topic should be scored 1
-- A response passing all of the above criteria should be scored 5
+평가 지침:
+- 섹션 관련성에 대해 엄격하게 - 모든 섹션이 주요 주제와 명확하게 연결되어야 합니다
+- 각 섹션을 이름으로 개별적으로 언급하고 관련성을 평가해야 합니다
+- 각 기준에 대한 평가를 정당화하기 위해 응답에서 구체적인 예시를 제공하세요
+- 사용자의 입력 주제와 관련이 없는 응답은 1점으로 평가되어야 합니다
+- 위의 모든 기준을 통과하는 응답은 5점으로 평가되어야 합니다
 
-Today is {today}
+오늘 날짜는 {today}입니다
 """
 
 
-STRUCTURE_PROMPT = """You are evaluating the structure and flow of a response to a user's question. Your evaluation should focus on the following criteria:
+STRUCTURE_PROMPT = """당신은 사용자의 질문에 대한 응답의 구조와 흐름을 평가하고 있습니다. 평가는 다음 기준에 초점을 맞춰야 합니다:
 
 <Rubric>
-A well-structured report should:
-- Be in the correct format for the user's question
-   - For example, if the user asks for a list of N items, the report should be a list of N items, no more, no less. This is crucial.
-   - For example, if the user asks for a comparison of X and Y, the report should have a section about X, a section about Y, and a comparison of the two.
-- Have a logical flow from one section to the next
-- Be appropriate for the user's question
-- Use structural elements (e.g., headers, tables, lists) to effectively convey information
-- Have properly formatted section headers (e.g., # for title, ## for sections, ### for subsections)
+잘 구조화된 보고서는:
+- 사용자의 질문에 대한 올바른 형식이어야 합니다
+   - 예를 들어, 사용자가 N개 항목의 목록을 요청하면 보고서는 N개 항목의 목록이어야 하며, 그 이상도 그 이하도 아닙니다. 이것은 매우 중요합니다.
+   - 예를 들어, 사용자가 X와 Y의 비교를 요청하면 보고서는 X에 대한 섹션, Y에 대한 섹션, 둘의 비교 섹션을 가져야 합니다.
+- 한 섹션에서 다음 섹션으로 논리적인 흐름을 가져야 합니다
+- 사용자의 질문에 적합해야 합니다
+- 정보를 효과적으로 전달하기 위해 구조적 요소(예: 헤더, 테이블, 목록)를 사용해야 합니다
+- 적절하게 형식화된 섹션 헤더를 가져야 합니다 (예: 제목은 #, 섹션은 ##, 하위 섹션은 ###)
 </Rubric>
 
 <Instruction>
-- Compare the output against the user's question, is it in the format that the user asked for?
-- Identify any sections that are not logically connected to the user's question
-- Identify any sections that are not logically connected to the previous and next sections
-- Reason about whether the structure is the best structure for the user's question
+- 출력을 사용자의 질문과 비교하여, 사용자가 요청한 형식인지 확인하세요
+- 사용자의 질문과 논리적으로 연결되지 않은 섹션을 식별하세요
+- 이전 및 다음 섹션과 논리적으로 연결되지 않은 섹션을 식별하세요
+- 구조가 사용자의 질문에 대한 최선의 구조인지 추론하세요
 </Instruction>
 
 <Reminder>
-- Focus solely on structure and flow of the report
+- 보고서의 구조와 흐름에만 초점을 맞추세요
 </Reminder>
 
 <user_question>
@@ -160,33 +160,33 @@ A well-structured report should:
 {report}
 </report>
 
-Today is {today}
+오늘 날짜는 {today}입니다
 """
 
 
 GROUNDEDNESS_PROMPT = """
-You are evaluating how well a research report aligns with and is supported by the context retrieved from the web. Your evaluation should focus on the following criteria:
+당신은 리서치 보고서가 웹에서 검색된 컨텍스트와 얼마나 잘 일치하고 뒷받침되는지 평가하고 있습니다. 평가는 다음 기준에 초점을 맞춰야 합니다:
 
-<Rubric> 
-A well-grounded report should: 
-- Make claims that are directly supported by the retrieved context
-- Stay within the scope of information provided in the context
-- Maintain the same meaning and intent as the source material
-- Not introduce external facts or unsupported assertions outside of basic facts (2 + 2 = 4)
+<Rubric>
+근거가 충분한 보고서는:
+- 검색된 컨텍스트에 의해 직접적으로 뒷받침되는 주장을 해야 합니다
+- 컨텍스트에 제공된 정보의 범위 내에 머물러야 합니다
+- 출처 자료와 동일한 의미와 의도를 유지해야 합니다
+- 기본적인 사실 (2 + 2 = 4) 외에 외부 사실이나 뒷받침되지 않는 주장을 도입하지 않아야 합니다
 
-An ungrounded report:
-- Makes claims without support from the context
-- Contradicts the retrieved information
-- Includes speculation or external knowledge outside of basic facts
-- Distorts or misrepresents the context
+근거가 부족한 보고서는:
+- 컨텍스트의 지원 없이 주장을 합니다
+- 검색된 정보와 모순됩니다
+- 기본적인 사실 외에 추측이나 외부 지식을 포함합니다
+- 컨텍스트를 왜곡하거나 잘못 표현합니다
 </Rubric>
 
 <Instruction>
-- Compare the report against the retrieved context carefully
-- Identify factual claims, statements, and assertions made in the report
-- For each claim:
-   - Decide whether it is directly grounded in the context
-- Claims are often made where you see citations. You can check against the cited source as well.
+- 보고서를 검색된 컨텍스트와 신중하게 비교하세요
+- 보고서에서 만들어진 사실적 주장, 진술 및 주장을 식별하세요
+- 각 주장에 대해:
+   - 컨텍스트에 직접적으로 근거가 있는지 결정하세요
+- 주장은 인용이 보이는 곳에서 종종 만들어집니다. 인용된 출처와도 대조해 볼 수 있습니다.
 </Instruction>
 
 <context>
@@ -198,11 +198,11 @@ An ungrounded report:
 </report>
 
 <Output Format>
-Use the following format for your evaluation:
+평가에 다음 형식을 사용하세요:
 {{
    "claims": [
       {{
-         "text": "string – the extracted claim",
+         "text": "string – 추출된 주장",
          "grounded": true | false
       }},
       ...
@@ -212,33 +212,33 @@ Use the following format for your evaluation:
 """
 
 
-COMPLETENESS_PROMPT = """You are evaluating the completeness of a research report. Your evaluation should focus on the following criteria:
+COMPLETENESS_PROMPT = """당신은 리서치 보고서의 완전성을 평가하고 있습니다. 평가는 다음 기준에 초점을 맞춰야 합니다:
 
 <Rubric>
-A complete report should:
-- Answer all points from the user's question
-- Have a research brief that fully encompasses the user's question
-- Have a report that fully encompasses the research brief and the user's question
+완전한 보고서는:
+- 사용자의 질문에서 모든 요점에 답해야 합니다
+- 사용자의 질문을 완전히 포괄하는 리서치 브리프를 가져야 합니다
+- 리서치 브리프와 사용자의 질문을 완전히 포괄하는 보고서를 가져야 합니다
 
-An incomplete report:
-- Does not answer all points from the user's question
-- Does not have a research brief that fully encompasses the user's question
-- Does not have a report that fully encompasses the research brief and the user's question
-- Makes assumptions that are not directly stated by the user's question
+불완전한 보고서는:
+- 사용자의 질문에서 모든 요점에 답하지 않습니다
+- 사용자의 질문을 완전히 포괄하는 리서치 브리프를 가지지 않습니다
+- 리서치 브리프와 사용자의 질문을 완전히 포괄하는 보고서를 가지지 않습니다
+- 사용자의 질문에 의해 직접적으로 명시되지 않은 가정을 합니다
 </Rubric>
 
 <Instruction>
-- Compare the output against the research brief and the user's question
-- Identify any points that are not covered by the report
-- Identify any points that are not covered by the research brief
-- Identify any points that are not covered by the user's question
+- 출력을 리서치 브리프 및 사용자의 질문과 비교하세요
+- 보고서에 의해 다뤄지지 않은 요점을 식별하세요
+- 리서치 브리프에 의해 다뤄지지 않은 요점을 식별하세요
+- 사용자의 질문에 의해 다뤄지지 않은 요점을 식별하세요
 </Instruction>
 
 <Reminder>
-- Focus solely on completeness of the report
-- Ignore whether external knowledge suggests different facts
-- Consider both explicit and implicit claims
-- Provide specific examples of complete/incomplete content  
+- 보고서의 완전성에만 초점을 맞추세요
+- 외부 지식이 다른 사실을 제안하는지는 무시하세요
+- 명시적 및 암시적 주장을 모두 고려하세요
+- 완전한/불완전한 콘텐츠의 구체적인 예시를 제공하세요
 </Reminder>
 
 <research_brief>
@@ -247,11 +247,11 @@ An incomplete report:
 
 <user_question>
 {user_question}
-</user_question>  
+</user_question>
 
 <report>
 {report}
 </report>
 
-Today is {today}
+오늘 날짜는 {today}입니다
 """

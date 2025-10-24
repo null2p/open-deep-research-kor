@@ -10,14 +10,14 @@ load_dotenv("../.env")
 
 client = Client()
 
-# NOTE: Configure the right dataset and evaluators
+# 참고: 올바른 데이터셋과 평가자를 구성하세요
 dataset_name = "Deep Research Bench"
 evaluators = [eval_overall_quality, eval_relevance, eval_structure, eval_correctness, eval_groundedness, eval_completeness]
-# NOTE: Configure the right parameters for the experiment, these will be logged in the metadata
+# 참고: 실험에 대한 올바른 파라미터를 구성하세요. 이들은 메타데이터에 로깅됩니다
 max_structured_output_retries = 3
 allow_clarification = False
 max_concurrent_research_units = 10
-search_api = "tavily" # NOTE: We use Tavily to stay consistent
+search_api = "tavily" # 참고: 일관성을 유지하기 위해 Tavily를 사용합니다
 max_researcher_iterations = 6
 max_react_tool_calls = 10
 summarization_model = "openai:gpt-4.1-mini"
@@ -38,7 +38,7 @@ async def target(
             "thread_id": str(uuid.uuid4()),
         }
     }
-    # NOTE: Configure the right dataset and evaluators
+    # 참고: 올바른 데이터셋과 평가자를 구성하세요
     config["configurable"]["max_structured_output_retries"] = max_structured_output_retries
     config["configurable"]["allow_clarification"] = allow_clarification
     config["configurable"]["max_concurrent_research_units"] = max_concurrent_research_units
@@ -53,7 +53,7 @@ async def target(
     config["configurable"]["compression_model_max_tokens"] = compression_model_max_tokens
     config["configurable"]["final_report_model"] = final_report_model
     config["configurable"]["final_report_model_max_tokens"] = final_report_model_max_tokens
-    # NOTE: We do not use MCP tools to stay consistent
+    # 참고: 일관성을 유지하기 위해 MCP 도구를 사용하지 않습니다
     final_state = await graph.ainvoke(
         {"messages": [{"role": "user", "content": inputs["messages"][0]["content"]}]},
         config

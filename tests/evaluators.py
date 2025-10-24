@@ -23,13 +23,13 @@ def _format_input_query(inputs: dict) -> str:
 
 
 class OverallQualityScore(BaseModel):
-    """Score the overall quality of the report against specific criteria."""
-    research_depth: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria (1 = doesn't meet at all, 5 = meets all criteria).")
-    source_quality: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria (1 = doesn't meet at all, 5 = meets all criteria).")
-    analytical_rigor: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria (1 = doesn't meet at all, 5 = meets all criteria).")
-    practical_value: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria (1 = doesn't meet at all, 5 = meets all criteria).")
-    balance_and_objectivity: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria (1 = doesn't meet at all, 5 = meets all criteria).")
-    writing_quality: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria (1 = doesn't meet at all, 5 = meets all criteria).")
+    """특정 기준에 대한 보고서의 전반적인 품질을 평가합니다."""
+    research_depth: int = Field(description="보고서가 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
+    source_quality: int = Field(description="보고서가 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
+    analytical_rigor: int = Field(description="보고서가 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
+    practical_value: int = Field(description="보고서가 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
+    balance_and_objectivity: int = Field(description="보고서가 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
+    writing_quality: int = Field(description="보고서가 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
 
 def eval_overall_quality(inputs: dict, outputs: dict):
     query = _format_input_query(inputs)
@@ -56,9 +56,9 @@ def eval_overall_quality(inputs: dict, outputs: dict):
 
 
 class RelevanceScore(BaseModel):
-    """Score the report relevance against specific criteria."""
-    reasoning: str = Field(description="The reason for the score, including specific examples from the report.")
-    score: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria for relevance (1 = doesn't meet at all, 5 = meets all criteria).")
+    """특정 기준에 대한 보고서의 관련성을 평가합니다."""
+    reasoning: str = Field(description="보고서의 구체적인 예시를 포함한 점수의 이유.")
+    score: int = Field(description="보고서가 관련성에 대해 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
 
 def eval_relevance(inputs: dict, outputs: dict):
     query = _format_input_query(inputs)
@@ -79,9 +79,9 @@ def eval_relevance(inputs: dict, outputs: dict):
 
 
 class StructureScore(BaseModel):
-    """Score the report structure against specific criteria."""
-    reasoning: str = Field(description="The reason for the score, including specific examples from the report.")
-    score: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria for structure and flow (1 = doesn't meet at all, 5 = meets all criteria).")
+    """특정 기준에 대한 보고서의 구조를 평가합니다."""
+    reasoning: str = Field(description="보고서의 구체적인 예시를 포함한 점수의 이유.")
+    score: int = Field(description="보고서가 구조와 흐름에 대해 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
 
 def eval_structure(inputs: dict, outputs: dict):
     query = _format_input_query(inputs)
@@ -101,9 +101,9 @@ def eval_structure(inputs: dict, outputs: dict):
 
 
 class CorrectnessScore(BaseModel):
-    """Score the report correctness against specific criteria."""
-    reasoning: str = Field(description="The reason for the score, including specific examples from the report.")
-    score: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria for correctness (1 = doesn't meet at all, 5 = meets all criteria).")
+    """특정 기준에 대한 보고서의 정확성을 평가합니다."""
+    reasoning: str = Field(description="보고서의 구체적인 예시를 포함한 점수의 이유.")
+    score: int = Field(description="보고서가 정확성에 대해 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
 
 def eval_correctness(inputs: dict, outputs: dict, reference_outputs: dict):
     query = _format_input_query(inputs)
@@ -123,13 +123,13 @@ def eval_correctness(inputs: dict, outputs: dict, reference_outputs: dict):
     return {"key": "correctness_score", "score": eval_result.score / 5, "comment": eval_result.reasoning}
 
 class GroundednessClaim(BaseModel):
-    """A claim from the report, and whether or not it is grounded in the context"""
-    claim: str = Field(description="The claim extracted from the report.")
-    grounded: bool = Field(description="Whether the claim is grounded in the context.")
+    """보고서에서 추출한 주장과 컨텍스트에 근거가 있는지 여부"""
+    claim: str = Field(description="보고서에서 추출된 주장.")
+    grounded: bool = Field(description="주장이 컨텍스트에 근거가 있는지 여부.")
 
 class GroundednessScore(BaseModel):
-    """Extract the claims and whether they are grounded in the context"""
-    claims: list[GroundednessClaim] = Field(description="All claims extracted from the report, and whether or not they are grounded in the context.")
+    """주장을 추출하고 컨텍스트에 근거가 있는지 평가합니다"""
+    claims: list[GroundednessClaim] = Field(description="보고서에서 추출된 모든 주장과 컨텍스트에 근거가 있는지 여부.")
 
 def eval_groundedness(inputs: dict, outputs: dict):
     final_report = outputs["final_report"]
@@ -146,15 +146,15 @@ def eval_groundedness(inputs: dict, outputs: dict):
     eval_result = cast(GroundednessScore, eval_model.with_structured_output(GroundednessScore).with_retry(stop_after_attempt=3).invoke([
         {"role": "user", "content": user_input_content},
     ]))
-    # normalize to 0-1
+    # 0-1로 정규화
     grounded_claims = [claim for claim in eval_result.claims if claim.grounded]
     return {"key": "groundedness_score", "score": len(grounded_claims) / len(eval_result.claims), "comment": str(eval_result.claims)}
 
 
 class CompletenessScore(BaseModel):
-    """Score the report completeness against specific criteria."""
-    reasoning: str = Field(description="The reason for the score, including specific examples from the report.")
-    score: int = Field(description="Integer score 1-5 showing whether the report meets the provided criteria for completeness (1 = doesn't meet at all, 5 = meets all criteria).")
+    """특정 기준에 대한 보고서의 완전성을 평가합니다."""
+    reasoning: str = Field(description="보고서의 구체적인 예시를 포함한 점수의 이유.")
+    score: int = Field(description="보고서가 완전성에 대해 제공된 기준을 충족하는지 보여주는 1-5 정수 점수 (1 = 전혀 충족하지 않음, 5 = 모든 기준 충족).")
 
 def eval_completeness(inputs: dict, outputs: dict):
     query = _format_input_query(inputs)

@@ -1,4 +1,4 @@
-"""Configuration management for the Open Deep Research system."""
+"""Open Deep Research 시스템의 구성 관리."""
 
 import os
 from enum import Enum
@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 
 class SearchAPI(Enum):
-    """Enumeration of available search API providers."""
+    """사용 가능한 검색 API 제공자 열거형."""
     
     ANTHROPIC = "anthropic"
     OPENAI = "openai"
@@ -17,26 +17,26 @@ class SearchAPI(Enum):
     NONE = "none"
 
 class MCPConfig(BaseModel):
-    """Configuration for Model Context Protocol (MCP) servers."""
-    
+    """Model Context Protocol (MCP) 서버 구성."""
+
     url: Optional[str] = Field(
         default=None,
         optional=True,
     )
-    """The URL of the MCP server"""
+    """MCP 서버의 URL"""
     tools: Optional[List[str]] = Field(
         default=None,
         optional=True,
     )
-    """The tools to make available to the LLM"""
+    """LLM에 제공할 도구들"""
     auth_required: Optional[bool] = Field(
         default=False,
         optional=True,
     )
-    """Whether the MCP server requires authentication"""
+    """MCP 서버 인증 필요 여부"""
 
 class Configuration(BaseModel):
-    """Main configuration class for the Deep Research agent."""
+    """Deep Research 에이전트의 메인 구성 클래스."""
     
     # General Configuration
     max_structured_output_retries: int = Field(
@@ -237,7 +237,7 @@ class Configuration(BaseModel):
     def from_runnable_config(
         cls, config: Optional[RunnableConfig] = None
     ) -> "Configuration":
-        """Create a Configuration instance from a RunnableConfig."""
+        """RunnableConfig로부터 Configuration 인스턴스를 생성합니다."""
         configurable = config.get("configurable", {}) if config else {}
         field_names = list(cls.model_fields.keys())
         values: dict[str, Any] = {
@@ -247,6 +247,6 @@ class Configuration(BaseModel):
         return cls(**{k: v for k, v in values.items() if v is not None})
 
     class Config:
-        """Pydantic configuration."""
-        
+        """Pydantic 구성."""
+
         arbitrary_types_allowed = True

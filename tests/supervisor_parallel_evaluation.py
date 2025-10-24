@@ -23,11 +23,11 @@ async def target(inputs: dict):
             "thread_id": str(uuid.uuid4()),
         }
     }
-    # NOTE: Configure the right dataset and evaluators
+    # 참고: 올바른 데이터셋과 평가자를 구성하세요
     config["configurable"]["max_structured_output_retries"] = 3
     config["configurable"]["allow_clarification"] = False
     config["configurable"]["max_concurrent_research_units"] = 10
-    config["configurable"]["search_api"] = "tavily"     # NOTE: We use Tavily to stay consistent
+    config["configurable"]["search_api"] = "tavily"     # 참고: 일관성을 유지하기 위해 Tavily를 사용합니다
     config["configurable"]["max_researcher_iterations"] = 3
     config["configurable"]["max_react_tool_calls"] = 10
     config["configurable"]["summarization_model"] = "openai:gpt-4.1-nano"
@@ -38,7 +38,7 @@ async def target(inputs: dict):
     config["configurable"]["compression_model_max_tokens"] = 10000
     config["configurable"]["final_report_model"] = "openai:gpt-4.1"
     config["configurable"]["final_report_model_max_tokens"] = 10000
-    # NOTE: We do not use MCP tools to stay consistent
+    # 참고: 일관성을 유지하기 위해 MCP 도구를 사용하지 않습니다
     await graph.ainvoke(
         {"messages": [{"role": "user", "content": inputs["messages"][0]["content"]}]},
         config

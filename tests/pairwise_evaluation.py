@@ -3,33 +3,33 @@ from langsmith.evaluation import evaluate_comparative
 from pydantic import BaseModel, Field
 
 HEAD_TO_HEAD_PROMPT = """
-We are testing out two different implementations of a deep research agent. This research agent is designed to conduct deep research on a given question.
+딥 리서치 에이전트의 두 가지 다른 구현을 테스트하고 있습니다. 이 리서치 에이전트는 주어진 질문에 대해 깊이 있는 리서치를 수행하도록 설계되었습니다.
 
-This was the question: 
+질문은 다음과 같았습니다:
 {question}
 
-First Implementation's Response:
+첫 번째 구현의 응답:
 {answer_a}
 
-Second Implementation's Response:
+두 번째 구현의 응답:
 {answer_b}
 
-In order to evaluate these agents, keep the following criteria in mind:
-- A good research agent should research sufficient sources to answer the question. These sources should be diverse and high quality. More sources is not always necessarily better, but it is important to have ENOUGH sources to feel confident in the claims that are made.
-- A good research agent should completely and comprehensively answer the user's question. 
-- Deep research agents are expensive. The user expects a very good, and also very detailed answer. They should get all of the information that they need from this response, and should not have to ask for followups usually.
-- Citations should be provided for all claims, and should be formatted in a way that is easy to read and understand.
+이러한 에이전트를 평가하기 위해 다음 기준을 염두에 두세요:
+- 좋은 리서치 에이전트는 질문에 답하기에 충분한 출처를 조사해야 합니다. 이러한 출처는 다양하고 고품질이어야 합니다. 더 많은 출처가 항상 더 좋은 것은 아니지만, 주장에 대해 확신을 가지기에 충분한 출처를 갖는 것이 중요합니다.
+- 좋은 리서치 에이전트는 사용자의 질문에 완전하고 포괄적으로 답해야 합니다.
+- 딥 리서치 에이전트는 비용이 많이 듭니다. 사용자는 매우 우수하고 상세한 답변을 기대합니다. 이 응답에서 필요한 모든 정보를 얻어야 하며, 일반적으로 후속 질문을 할 필요가 없어야 합니다.
+- 모든 주장에 대해 인용이 제공되어야 하며, 읽고 이해하기 쉬운 방식으로 형식화되어야 합니다.
 
-Important:
-These two implementations conducted research differently, and so they might have different information and different sources. This is a key point for you to evaluate.
-Which agent was able to find better sources and better answer the question? The #1 thing we care about the most is the quality and comprehensiveness of the answer.
+중요:
+이 두 구현은 다르게 리서치를 수행했으므로 다른 정보와 다른 출처를 가질 수 있습니다. 이것은 평가해야 할 핵심 사항입니다.
+어떤 에이전트가 더 나은 출처를 찾고 질문에 더 잘 답할 수 있었습니까? 가장 중요한 #1은 답변의 품질과 포괄성입니다.
 
-With those criteria in mind, please select which response you prefer, and explain why!
+이러한 기준을 염두에 두고, 선호하는 응답을 선택하고 그 이유를 설명해 주세요!
 """
 
 class HeadToHeadRanking(BaseModel):
-    reasoning: str = Field(description="The reasoning for why you selected the preferred answer. This should be a detailed explanation!")
-    preferred_answer: int = Field(description="The preferred answer between 1 and 2, where 1 is the first response, 2 is the second response.")
+    reasoning: str = Field(description="선호하는 답변을 선택한 이유에 대한 추론. 상세한 설명이어야 합니다!")
+    preferred_answer: int = Field(description="1과 2 중 선호하는 답변, 1은 첫 번째 응답, 2는 두 번째 응답입니다.")
 
 
 def head_to_head_evaluator(inputs: dict, outputs: list[dict]) -> list:
@@ -55,39 +55,39 @@ def head_to_head_evaluator(inputs: dict, outputs: list[dict]) -> list:
 
 
 ALL_THREE_PROMPT = """
-We are testing out three different implementations of a deep research agent. This research agent is designed to conduct deep research on a given question.
+딥 리서치 에이전트의 세 가지 다른 구현을 테스트하고 있습니다. 이 리서치 에이전트는 주어진 질문에 대해 깊이 있는 리서치를 수행하도록 설계되었습니다.
 
-This was the question: 
+질문은 다음과 같았습니다:
 {question}
 
-First Implementation's Response:
+첫 번째 구현의 응답:
 {answer_a}
 
-Second Implementation's Response:
+두 번째 구현의 응답:
 {answer_b}
 
-Third Implementation's Response:
+세 번째 구현의 응답:
 {answer_c}
 
-In order to evaluate these agents, keep the following criteria in mind:
-- A good research agent should research sufficient sources to answer the question. These sources should be diverse and high quality. More sources is not always necessarily better, but it is important to have ENOUGH sources to feel confident in the claims that are made.
-- A good research agent should completely and comprehensively answer the user's question. 
-- Deep research agents are expensive. The user expects a very good, and also very detailed answer. They should get all of the information that they need from this response, and should not have to ask for followups usually.
-- Citations should be provided for all claims, and should be formatted in a way that is easy to read and understand.
+이러한 에이전트를 평가하기 위해 다음 기준을 염두에 두세요:
+- 좋은 리서치 에이전트는 질문에 답하기에 충분한 출처를 조사해야 합니다. 이러한 출처는 다양하고 고품질이어야 합니다. 더 많은 출처가 항상 더 좋은 것은 아니지만, 주장에 대해 확신을 가지기에 충분한 출처를 갖는 것이 중요합니다.
+- 좋은 리서치 에이전트는 사용자의 질문에 완전하고 포괄적으로 답해야 합니다.
+- 딥 리서치 에이전트는 비용이 많이 듭니다. 사용자는 매우 우수하고 상세한 답변을 기대합니다. 이 응답에서 필요한 모든 정보를 얻어야 하며, 일반적으로 후속 질문을 할 필요가 없어야 합니다.
+- 모든 주장에 대해 인용이 제공되어야 하며, 읽고 이해하기 쉬운 방식으로 형식화되어야 합니다.
 
-Important:
-These three implementations conducted research differently, and so they might have different information and different sources. This is a key point for you to evaluate.
-Which agent was able to find better sources and better answer the question? The #1 thing we care about the most is the quality and comprehensiveness of the answer.
+중요:
+이 세 구현은 다르게 리서치를 수행했으므로 다른 정보와 다른 출처를 가질 수 있습니다. 이것은 평가해야 할 핵심 사항입니다.
+어떤 에이전트가 더 나은 출처를 찾고 질문에 더 잘 답할 수 있었습니까? 가장 중요한 #1은 답변의 품질과 포괄성입니다.
 
-With those criteria in mind, please rank the responses from 1 to 3, where 1 is the best response, 2 is the second best response, and 3 is the worst response.
-And please explain why you selected the ranking you did!
+이러한 기준을 염두에 두고, 응답을 1부터 3까지 순위를 매겨 주세요. 1은 가장 좋은 응답, 2는 두 번째로 좋은 응답, 3은 가장 나쁜 응답입니다.
+그리고 선택한 순위에 대한 이유를 설명해 주세요!
 """
 
 class Rankings(BaseModel):
-    reasoning: str = Field(description="The reasoning for why you selected the preferred answer. This should be a detailed explanation!")
-    preferred_answer: int = Field(description="The preferred answer between 1 and 3, where 1 is the first response, 2 is the second response, and 3 is the third response.")
-    second_best_answer: int = Field(description="The second best answer between 1 and 3, where 1 is the first response, 2 is the second response, and 3 is the third response.")
-    worst_answer: int = Field(description="The worst answer between 1 and 3, where 1 is the first response, 2 is the second response, and 3 is the third response.")
+    reasoning: str = Field(description="선호하는 답변을 선택한 이유에 대한 추론. 상세한 설명이어야 합니다!")
+    preferred_answer: int = Field(description="1과 3 중 선호하는 답변, 1은 첫 번째 응답, 2는 두 번째 응답, 3은 세 번째 응답입니다.")
+    second_best_answer: int = Field(description="1과 3 중 두 번째로 좋은 답변, 1은 첫 번째 응답, 2는 두 번째 응답, 3은 세 번째 응답입니다.")
+    worst_answer: int = Field(description="1과 3 중 가장 나쁜 답변, 1은 첫 번째 응답, 2는 두 번째 응답, 3은 세 번째 응답입니다.")
 
 def free_for_all_evaluator(inputs: dict, outputs: list[dict]) -> list:
     grader_llm = ChatAnthropic(
